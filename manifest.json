@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Website Highlight Saver",
+  "version": "1.0.0",
+  "description": "Highlight and save text from any webpage",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>","https://api.groq.com/*"],
+  "action": {
+    "default_popup": "src/popup/index.html"
+  },
+  "background": {
+    "service_worker": "src/background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content-script.js"]
+    }
+  ]
+}
